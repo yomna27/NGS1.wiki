@@ -48,14 +48,14 @@
 `samtools sort sample8.bam -o sorted_sample8.bam`
 ## calculate secondry alignment
 `samtools view -b -q 0x0100 sorted_sample8.bam | wc -l > filtered_sample8.bam`
-## calculate GC % and present in a plot
+## calculate GC % and mean MAQC and present in a plot
 `conda install -c bioconda samtools`
 
-`conda install -c bioconda gnuplot`
-
 `samtools stats --GC-depth 2e6 sorted_sample8.bam > sorted_sample8.bam.bc`
+### present in a plot
+`conda install -c bioconda gnuplot`
+or
+`sudo apt-get install -y gnuplot`
 
 `plot-bamstats -p ~/home/project/blast_align/sorted_sample8.bam.bc sorted_sample8.bam.bc` 
-## calculatine average cquality score
-`samtools view aln.bam chr22:20000000-21000000 | \
-    awk -c sam '{sum+=$mapq} END { print "Mean MAPQ =",sum/NR}'`
+

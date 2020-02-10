@@ -13,6 +13,7 @@
 `
 
 `webget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_29/GRCh38.p12.genome.fa.gz`
+
 `gunzip GRCh38.p12.genome.fa.gz`
 # install blast
 
